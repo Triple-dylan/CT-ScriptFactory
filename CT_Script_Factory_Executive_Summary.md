@@ -325,6 +325,6 @@ Every hour saved on scripting is an hour spent on:
 
 ---
 
-*Prepared by Dylan Weiss | AI Solutions Architect for Contrarian Thinking*  
-*Date: [Insert Date]*  
+*Prepared by Dylan Dahl | *Future AI Solutions Architect for Contrarian Thinking*  
+*Date: Feb 9, 2026*  
 *Version 1.0*

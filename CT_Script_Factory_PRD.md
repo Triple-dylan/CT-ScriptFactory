@@ -4,7 +4,7 @@
 
 **Product Name:** CT Script Factory  
 **Version:** 1.0  
-**Owner:** Dylan Weiss (AI Solutions Architect)  
+**Owner:** Dylan Dahl (AI Solutions Architect)  
 **Target Users:** Contrarian Thinking Content Team  
 **Primary Goal:** Automate short-form video script generation for Instagram Reels, TikTok, YouTube Shorts, and LinkedIn, reducing production time from hours to minutes while maintaining Codie Sanchez's authentic voice and CT's contrarian edge.
 
@@ -498,6 +498,6 @@ An AI-powered script generation system that:
 - CT Academy: https://ctacademy.com
 
 ### Contact
-**Project Owner:** Dylan Weiss  
+**Project Owner:** Dylan Dahl  
 **Email:** [To be provided]  
 **Slack:** [To be provided]

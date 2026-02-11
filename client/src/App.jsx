@@ -11,17 +11,8 @@ import CTLogo from './components/CTLogo.jsx';
 import SettingsPage from './components/SettingsPage.jsx';
 import UserPage from './components/UserPage.jsx';
 import { TextGenerateEffect } from './components/ui/text-generate-effect.jsx';
-import { PlaceholdersAndVanishInput } from './components/ui/placeholders-and-vanish-input.jsx';
 import { ThreeDMarquee } from './components/ui/3d-marquee.jsx';
 import { Sidebar, SidebarBody, SidebarLink, useSidebar } from './components/ui/sidebar.jsx';
-
-const TOPIC_PLACEHOLDERS = [
-  "How to buy a business with seller financing...",
-  "The boring business that makes $500K/year...",
-  "Why your 401k is keeping you poor...",
-  "I bought a laundromat for $50K. Here's what happened...",
-  "3 businesses you can buy for under $100K...",
-];
 
 const MARQUEE_IMAGES = [
   "https://cdn.prod.website-files.com/68e58a28408607926e68e524/6985768b0641984a166f495e_The%20ULTIMATE%20Guide%20to%20Building%20a%20Sellable%20Business.png",
@@ -106,14 +97,6 @@ export default function App() {
     setParams(entry.params);
     setPage('home');
   }, [setParams]);
-
-  const handleQuickTopic = (e) => {
-    e.preventDefault();
-    const input = e.target.querySelector('input');
-    if (input?.value) {
-      setParams({ ...params, topic: input.value });
-    }
-  };
 
   const handleNewScript = useCallback(() => {
     setActiveHistoryId(null);
@@ -202,10 +185,10 @@ export default function App() {
           {page === 'settings' && <SettingsPage />}
           {page === 'user' && <UserPage />}
           {page === 'home' && (
-            <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-              <div className="lg:grid lg:grid-cols-[380px_1fr] lg:gap-8 lg:items-start">
-                {/* Left column: Controls */}
-                <div className="space-y-4 lg:sticky lg:top-16">
+            <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+              <div className="flex flex-col gap-6">
+                {/* Full-width parameters */}
+                <div className="space-y-4">
                   <ParameterPanel params={params} onChange={setParams} />
                   <GenerateButton
                     onClick={handleGenerate}
@@ -214,38 +197,25 @@ export default function App() {
                   />
                 </div>
 
-                {/* Right column: Output */}
-                <div className="mt-6 lg:mt-0" ref={outputRef}>
+                {/* Output */}
+                <div ref={outputRef}>
                   {error && <ErrorBanner message={error} onRetry={handleGenerate} />}
                   {loading && <LoadingSpinner />}
                   {displayScripts && !loading && <ScriptOutput scripts={displayScripts} />}
                   {showEmptyState && (
-                    <div className="flex flex-col items-center justify-center py-16 text-center">
-                      <div className="mb-8">
+                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                      <div className="mb-6">
                         <CTLogo size={56} className="text-ct-maroon" />
                       </div>
-
-                      <div className="mb-4">
-                        <h2 className="text-2xl sm:text-3xl font-display font-bold text-ct-black leading-tight">
-                          Generate <span className="text-ct-maroon">short-form</span> scripts
-                        </h2>
-                      </div>
-
+                      <h2 className="text-xl sm:text-2xl font-display font-bold text-ct-black leading-tight mb-3">
+                        Generate <span className="text-ct-maroon">short-form</span> scripts
+                      </h2>
                       <TextGenerateEffect
-                        words="Select your parameters, enter a topic, and hit Generate. You'll get 3 script variants in Codie's voice."
-                        className="max-w-md mb-10 text-ct-gray-500"
+                        words="Select your parameters above, enter a topic, and hit Generate. You'll get 3 script variants in Codie's voice."
+                        className="max-w-md text-ct-gray-500"
                         duration={0.3}
                         filter={true}
                       />
-
-                      <div className="w-full max-w-md">
-                        <p className="text-[10px] text-ct-gray-400 mb-3 uppercase tracking-widest">Quick topic</p>
-                        <PlaceholdersAndVanishInput
-                          placeholders={TOPIC_PLACEHOLDERS}
-                          onChange={(e) => setParams({ ...params, topic: e.target.value })}
-                          onSubmit={handleQuickTopic}
-                        />
-                      </div>
                     </div>
                   )}
                 </div>

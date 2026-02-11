@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { generateScripts, checkHealth } from '../api/scriptApi.js';
+import { generateScripts, checkHealth, getApiBase } from '../api/scriptApi.js';
 import { loadPersonality, loadSettings } from '../components/SettingsPage.jsx';
 
 export default function useGenerateScripts() {
@@ -45,7 +45,14 @@ export default function useGenerateScripts() {
       setIsMockMode(data.isMockMode);
       return data.scripts;
     } catch (err) {
-      setError(err.message || 'Generation failed. Please try again.');
+      const msg = err.message || 'Generation failed. Please try again.';
+      const isNetworkError = msg.toLowerCase().includes('failed to fetch') || msg.toLowerCase().includes('network');
+      const noApiUrl = !getApiBase() && import.meta.env.PROD;
+      setError(
+        isNetworkError && noApiUrl
+          ? 'Cannot reach the API. Ensure VITE_API_URL is set in your deployment (Vercel Environment Variables).'
+          : msg
+      );
       return null;
     } finally {
       setLoading(false);

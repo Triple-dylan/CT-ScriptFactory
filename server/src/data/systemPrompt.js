@@ -1,17 +1,24 @@
-import { readFileSync } from 'fs';
+import { readFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
+const paths = [
+  resolve(__dirname, '../../claude.md'), // server/claude.md (deployed)
+  resolve(__dirname, '../../../claude.md'), // project root (local dev)
+];
+
 let systemPrompt;
 
 try {
-  systemPrompt = readFileSync(
-    resolve(__dirname, '../../../claude.md'),
-    'utf-8'
-  );
+  const path = paths.find((p) => existsSync(p));
+  systemPrompt = path ? readFileSync(path, 'utf-8') : null;
 } catch {
+  systemPrompt = null;
+}
+
+if (!systemPrompt) {
   // Fallback minimal prompt if claude.md not found
   systemPrompt = `You are the CT Script Factory AI for Contrarian Thinking / Codie Sanchez.
 
