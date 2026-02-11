@@ -13,7 +13,8 @@ app.use('/api', scriptsRouter);
 
 app.use(errorHandler);
 
-app.listen(config.port, () => {
-  console.log(`CT Script Factory API running on port ${config.port}`);
+const port = config.port;
+app.listen(port, '0.0.0.0', () => {
+  console.log(`CT Script Factory API running on port ${port}`);
   console.log(`Mock mode: ${config.isMockMode}`);
 });
