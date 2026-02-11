@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ct-black: #1a1a1a;
+    --ct-dark: #111111;
+    --ct-white: #ffffff;
+    --ct-maroon: #5c1a1b;
+    --ct-maroon-light: #7a2e2f;
+
+    /* shadcn CSS variables — mapped to CT palette */
+    --background: 40 33% 97%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 359 53% 23%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 34 30% 94%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 34 30% 94%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 34 30% 94%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 18% 89%;
+    --input: 34 18% 89%;
+    --ring: 359 53% 23%;
+    --radius: 0px;
+  }
+}
+
+body {
+  background-color: #faf7f2;
+  color: var(--ct-black);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display headings use Playfair Display */
+h1, h2, h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a3a3a3;
+}
+
+/* Script content — readable body font, not mono */
+.script-content {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  letter-spacing: -0.01em;
+}
+
+/* Select styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23737373'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+/* Smooth transitions */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles — maroon accent */
+:focus-visible {
+  outline: 2px solid var(--ct-maroon);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar utility (Aceternity Tabs) */
+.no-visible-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-visible-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Floating card base — light theme, square corners */
+@layer components {
+  .card-float {
+    @apply bg-white border border-ct-gray-200 shadow-float;
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card-float:hover {
+    @apply shadow-float-lg border-ct-gray-300;
+    transform: translateY(-1px);
+  }
+
+  /* Liquid glass panels */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 2px 16px rgba(0, 0, 0, 0.06),
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .glass-panel:hover {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* Subtle glass for inner elements */
+  .glass-inner {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  /* Glass button */
+  .glass-btn {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+  }
+  .glass-btn:hover {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .input-float {
+    @apply bg-ct-gray-50 border border-ct-gray-200 px-4 py-3 text-sm text-ct-black shadow-inner-glow;
+    transition: all 0.25s ease;
+  }
+  .input-float:hover {
+    @apply border-ct-gray-300 bg-white;
+  }
+  .input-float:focus {
+    @apply outline-none border-ct-maroon bg-white shadow-maroon;
+  }
+}
